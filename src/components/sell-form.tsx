@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { ListingCard, type ListingCardData } from "@/components/listing-card";
 import { categories, type Condition } from "@/lib/mock-data";
 import { CONDITION_LABELS } from "@/lib/utils";
