@@ -10,6 +10,9 @@ export type Listing = {
     featured: boolean;
     createdAt: Date;
     category: Category;
+    sellerName: string;
+    campus: string;
+    sellerEmail: string;
 };
 export const categories: Category[] = [
     { id: "c1", name: "Books", slug: "books" },
@@ -21,30 +24,25 @@ const [books, electronics, furniture, stationery] = categories;
 
 export const listings: Listing[] = [
     {
-        id: "1", title: "Casio fx-991EX Calculator", description: "Works perfectly, comes with its cover.", price: 4500, condition: "GOOD", imageUrl: null, featured: false, createdAt: new Date("2026-10-01"), category: electronics
+        id: "1", title: "Casio fx-991EX Calculator", description: "Works perfectly and comes with its protective cover. Great for exams and everyday coursework.", price: 4500, condition: "GOOD", imageUrl: null, featured: false, createdAt: new Date("2026-10-01"), category: electronics, sellerName: "Areeba K.", campus: "Main campus", sellerEmail: "areeba@example.edu"
     },
     {
         id: "2", title: "Introduction to Algorithms (CLRS)", description: "3rd edition, minimal highlighting.", price: 3500, condition: "LIKE_NEW", imageUrl: null, featured: true,
-        createdAt: new Date("2026-10-02"), category: books
+        createdAt: new Date("2026-10-02"), category: books, sellerName: "Hamza R.", campus: "North campus", sellerEmail: "hamza@example.edu"
     },
     {
-        id: "3", title: "Logitech Wireless Mouse", description: "Used for one semester.", price: 1800, condition: "GOOD", imageUrl: null, featured: false, createdAt: new Date("202610 - 03"), category: electronics
+        id: "3", title: "Logitech Wireless Mouse", description: "Used for one semester and works smoothly. Includes the USB receiver and battery.", price: 1800, condition: "GOOD", imageUrl: null, featured: false, createdAt: new Date("2026-10-03"), category: electronics, sellerName: "Zain A.", campus: "Main campus", sellerEmail: "zain@example.edu"
     },
     {
-        id: "4", title: "Discrete Mathematics by Rosen", description: "7th edition, some notes in pencil.", price: 2200, condition: "FAIR", imageUrl: null, featured: false, createdAt: new Date("2026-10-03"), category: books
+        id: "4", title: "Discrete Mathematics by Rosen", description: "7th edition with a few pencil notes. All pages are intact and easy to read.", price: 2200, condition: "FAIR", imageUrl: null, featured: false, createdAt: new Date("2026-10-03"), category: books, sellerName: "Maham S.", campus: "East campus", sellerEmail: "maham@example.edu"
     },
     {
-        id: "5", title: "Study Table with Drawer", description: "Solid wood, pick up from Johar Town.", price: 6000, condition: "GOOD", imageUrl: null, featured: false, createdAt: new Date("2026-10-04"), category: furniture
+        id: "5", title: "Study Table with Drawer", description: "Solid wood study table with a roomy drawer. Buyer pickup near Johar Town.", price: 6000, condition: "GOOD", imageUrl: null, featured: false, createdAt: new Date("2026-10-04"), category: furniture, sellerName: "Bilal M.", campus: "Main campus", sellerEmail: "bilal@example.edu"
     },
     {
-        id: "6", title: "Geometry Box Set", description: "Complete set with compass and protractor.", price: 600, condition: "LIKE_NEW", imageUrl: null, featured: false, createdAt: new Date("2026-10-05"), category: stationery
+        id: "6", title: "Geometry Box Set", description: "Complete set with compass and protractor. Barely used and in excellent shape.", price: 600, condition: "LIKE_NEW", imageUrl: null, featured: false, createdAt: new Date("2026-10-05"), category: stationery, sellerName: "Noor F.", campus: "West campus", sellerEmail: "noor@example.edu"
     },
 ];
-
-export function formatPrice(amount: number) {
-    return `Rs ${amount.toLocaleString("en-PK")}`;
-  }
-
 export function getListing(id: string) {
     return listings.find((l) => l.id === id);
 }
